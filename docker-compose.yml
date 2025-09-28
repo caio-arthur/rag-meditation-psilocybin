@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: meditation_ai_agent
+    ports:
+      - "8501:8501"
+    volumes:
+      # Monta o diretório de dados para que a ingestão possa aceder aos ficheiros
+      - ./data:/app/data
+      # Monta o diretório de armazenamento para persistir o índice do ChromaDB
+      - ./storage:/app/storage
+      # Monta o diretório dos modelos para evitar incluí-los na imagem Docker
+      - ./models:/app/models 
+    # Configuração para acesso à GPU (requer NVIDIA Container Toolkit)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

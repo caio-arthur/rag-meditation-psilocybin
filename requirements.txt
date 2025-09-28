@@ -1,0 +1,9 @@
+llama-index
+llama-index-llms-llama-cpp
+llama-index-vector-stores-chroma
+llama-index-embeddings-huggingface
+chromadb
+streamlit
+llama-cpp-python
+sentence-transformers
+PyMuPDF

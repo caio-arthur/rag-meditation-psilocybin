@@ -1,0 +1,13 @@
+# .dockerignore
+
+# Ignorar os diretórios gerenciados por volumes
+/data/
+/storage/
+/models/
+
+# Ignorar arquivos e pastas de desenvolvimento local
+.git/
+.vscode/
+__pycache__/
+*.pyc
+.venv/
