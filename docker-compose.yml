@@ -1,5 +1,4 @@
-version: '3.8'
-
+# A linha "version" foi removida por ser obsoleta
 services:
   app:
     build:
@@ -9,17 +8,10 @@ services:
     ports:
       - "8501:8501"
     volumes:
-      # Monta o diretório de dados para que a ingestão possa aceder aos ficheiros
+      # Monta o diretório de dados
       - ./data:/app/data
-      # Monta o diretório de armazenamento para persistir o índice do ChromaDB
+      # Monta o diretório de armazenamento para persistir o índice
       - ./storage:/app/storage
-      # Monta o diretório dos modelos para evitar incluí-los na imagem Docker
-      - ./models:/app/models 
-    # Configuração para acesso à GPU (requer NVIDIA Container Toolkit)
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
+      # Monta o diretório dos modelos
+      - ./models:/app/models
+    # A seção "deploy" foi completamente removida

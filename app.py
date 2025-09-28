@@ -34,7 +34,7 @@ def setup_query_engine():
             temperature=0.1,
             max_new_tokens=1024,
             context_window=4096,
-            model_kwargs={"n_gpu_layers": -1},
+            model_kwargs={"n_gpu_layers": 0},
             verbose=False,
         )
         embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-m3")

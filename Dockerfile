@@ -1,28 +1,20 @@
-# Usa uma imagem base oficial da NVIDIA com o CUDA Toolkit de desenvolvimento
-FROM nvidia/cuda:12.1.1-devel-ubuntu22.04
+# Usa uma imagem base Python slim, ideal para CPU
+FROM python:3.11-slim
 
-# Define o diretório de trabalho
+# Define o diretório de trabalho dentro do contentor
 WORKDIR /app
 
-# Instala dependências do sistema, incluindo git, Python e Ninja
+# Instala dependências do sistema necessárias para compilar llama-cpp-python (para CPU)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     pkg-config \
-    git \
-    python3.11 \
-    python3-pip \
-    ninja-build \
     && rm -rf /var/lib/apt/lists/*
 
-# Copia o ficheiro de requisitos primeiro para aproveitar o cache
+# Copia o ficheiro de requisitos primeiro para aproveitar o cache do Docker
 COPY requirements.txt .
 
-# Define os argumentos de compilação para habilitar a aceleração via GPU
-ARG CMAKE_ARGS="-DGGML_CUDA=on"
-ENV CMAKE_ARGS=${CMAKE_ARGS}
-
 # Instala as dependências Python
-RUN python3.11 -m pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Copia o resto do código da aplicação
 COPY . .

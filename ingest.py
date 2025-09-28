@@ -24,7 +24,7 @@ def main():
         temperature=0.1,
         max_new_tokens=512,
         context_window=4096,
-        model_kwargs={"n_gpu_layers": -1}, # Descarrega todas as camadas para a GPU
+        model_kwargs={"n_gpu_layers": 0}, # Descarrega todas as camadas para a GPU
         verbose=True,
     )
 
